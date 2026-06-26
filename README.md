@@ -1,11 +1,12 @@
 # jwt-clash-convert
 
-一个使用 Rust 编写的轻量级命令行工具，用于将常见的代理订阅链接（SS、VMess、Trojan）转换为 Clash 兼容的 YAML 配置文件。
+一个使用 Rust 编写的轻量级命令行工具，用于将常见的代理订阅链接和 JMS 订阅内容转换为 Clash 兼容的 YAML 配置文件。
 
 ## 功能特性
 
-- **协议支持**：支持解析 Shadowsocks (SS)、VMess 和 Trojan 协议。
-- **自动解码**：自动处理 Base64 编码的订阅内容。
+- **协议支持**：支持解析 Shadowsocks (SS)、VMess、Trojan、VLESS、SSR、Hysteria 和 Hysteria2。
+- **JMS 订阅**：支持直接处理 JMS 风格的订阅内容，自动识别并转换其中的节点。
+- **自动解码**：自动处理 Base64 编码的订阅内容和常见的缺失填充问题。
 - **节点分组**：自动生成代理组（Select 类型），包含所有节点及 DIRECT 备选。
 - **自动补全**：处理 VMess 链接中常见的 Base64 填充位缺失问题。
 - **多平台支持**：支持 Linux、Windows、macOS (Intel/M1/M2)。
@@ -34,9 +35,15 @@ cargo build --release
 ./jwt-clash-convert --url "您的订阅地址" --output "config.yaml"
 ```
 
+如果你上次运行时已经提供过 `--url`，下一次可以直接省略 `--url`，程序会自动读取上次保存的订阅地址。
+
+如果你想在转换后顺手测试所有服务器的连通性，可以加上 `--ping`，程序会对生成的每个节点做一次 TCP 延迟测试。
+
 ### 参数说明
-- `-u, --url`: **必填**。代理服务器订阅链接。
+- `-u, --url`: **可选**。代理服务器订阅链接。首次运行需要提供，之后会自动记忆上次值。
 - `-o, --output`: **选填**。输出文件名，默认为 `config.yaml`。
+- `--ping`: **可选**。转换后对所有节点做一次连通性测试并输出结果。
+- `--ping-timeout-ms`: **可选**。单个节点的连接超时时间，默认 `1500` 毫秒。
 
 ## 示例
 

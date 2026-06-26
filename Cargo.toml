@@ -1,6 +1,6 @@
 [package]
 name = "jwt-clash-convert"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 
 [dependencies]
@@ -15,3 +15,4 @@ serde_yaml = "0.9.21"
 tokio = { version = "1.28", features = ["full"] }
 url = "=2.4.1"
 indexmap = "=2.2.6"
+dirs = "5.0"
